@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新高考一卷英语长难句分析教程 · 交互学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>新高考一卷 · 英语长难句分析<small>句子成分 → 五步拆句 → 三大从句 → 必修一课文原句 → 高考演练</small></h1>
+      <div class="tagline">考情速览 → 句子成分 → 五步拆句 → 从句识别 → 教材原句 → 高考演练 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-basics"></section>
+  <section class="section" id="s-steps"></section>
+  <section class="section" id="s-clauses"></section>
+  <section class="section" id="s-sentences"></section>
+  <section class="section" id="s-drills"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+<div id="toast"></div>
+<footer>结合人教版《英语》必修一课文原句与新高考Ⅰ卷考查方式整理 · 交互学习应用</footer>
+<script>
+/* ==================== DATA ==================== */
+const BASICS = [["主语", "动作的执行者或句子陈述的对象", "The student / studies hard."], ["谓语", "说明主语的动作或状态，是句子的核心", "He <b>likes</b> music. / She <b>is</b> happy."], ["宾语", "动作的承受者", "I like <b>English</b>."], ["表语", "说明主语的身份、性质、状态（在系动词后）", "He is <b>a teacher</b>. / It looks <b>beautiful</b>."], ["定语", "修饰名词，说明“什么样的／谁的”", "a <b>good</b> student / the book <b>on the desk</b>"], ["状语", "修饰动词、形容词或整句，说明时间地点方式原因等", "He studies <b>hard</b> <b>at school</b>."], ["补语", "补充说明宾语或主语的状态", "We made him <b>happy</b>. / They call him <b>Tom</b>."]];
+const PATTERNS5 = [["S+V", "主＋谓", "Birds sing."], ["S+V+O", "主＋谓＋宾", "I like English."], ["S+V+P", "主＋系＋表", "He is a student."], ["S+V+IO+DO", "主＋谓＋间宾＋直宾", "She gave me a book."], ["S+V+O+C", "主＋谓＋宾＋宾补", "We made him happy."]];
+const STEPS = [{"n": 1, "t": "找谓语，定主干", "d": "先圈出所有谓语动词（含从句里的），有几个谓语就大致有几个分句。谓语动词是句子的“骨架”，找到它才能分清主从句。", "ex": "My adviser <b>recommended</b> that I <b>should sign up</b> for advanced literature because I <b>like</b> English.", "tip": "一句长句里出现多个动词，往往就是一个主句＋若干从句。"}, {"n": 2, "t": "抓连接词，切分句", "d": "找连词（that / which / who / because / when / so that / as…）、关系词和标点，据此把长句切成若干短分句。", "ex": "… <b>that</b> I should sign up for advanced literature <b>because</b> I like English", "tip": "that 引导宾语从句，because 引导原因状语从句，一句切成三段。"}, {"n": 3, "t": "定从句类型", "d": "判断每个分句充当什么成分：作宾语就是宾语从句，修饰名词就是定语从句，表原因时间条件就是状语从句。", "ex": "I know <b>that Chinese is a very difficult language</b>.（that 从句作 know 的宾语）", "tip": "定语从句修饰前面的名词；名词性从句整体当主/宾/表语。"}, {"n": 4, "t": "剥修饰，理顺层次", "d": "把定语、状语、插入语、非谓语结构先“拿掉”，剩下的核心就是主谓宾。长句看似复杂，其实主干往往很短。", "ex": "China is widely known for its ancient civilisation <b>which has continued all the way through into modern times</b>, <b>despite the many ups and downs in its history</b>.", "tip": "先读主干：China is widely known for its ancient civilisation."}, {"n": 5, "t": "逐块翻译，再合拢", "d": "先译主干，再一块块译从句和修饰语，最后按中文习惯调整语序连起来。切忌从头硬译到底。", "ex": "主干“中国因古老文明而闻名”＋定从“这一文明延续至今”＋让步“尽管历经沧桑”。", "tip": "长句翻译的口诀：先主干、后枝叶，分块译、再合拢。"}];
+const CLAUSES = [{"name": "定语从句", "lead": "修饰名词，相当于形容词。关系词 that / which / who / whom / whose / where / when，在从句中充当成分。", "rows": [["关系代词", "that / which 指物，who / whom 指人，whose 表所属", "The team <b>that</b> Lang Ping had built was falling apart."], ["介词＋关系代词", "介词后只能用 which / whom", "an important means <b>by which</b> China's present is connected with its past"], ["关系副词", "where 指地点，when 指时间，why 指原因", "one unified country <b>where</b> the writing system began to develop"]], "tip": "判断方法：先找被修饰的名词（先行词），再看关系词在从句里充当什么成分。"}, {"name": "名词性从句", "lead": "整体充当主语、宾语、表语或同位语，常用 that / whether / what / why / how 等引导。", "rows": [["主语从句", "从句作主语，常后置用 it 作形式主语", "<b>Going from junior high school to senior high school</b> is a really big challenge.（动名词作主语）"], ["宾语从句", "跟在动词后，陈述语序", "I know <b>that Chinese is a very difficult language</b>."], ["表语从句", "跟在系动词后", "The secret to his success is <b>learning from his failures</b>."]], "tip": "宾语从句用陈述语序：I know that he is right. 不能写成 that is he right。"}, {"name": "状语从句", "lead": "说明时间、原因、目的、结果、条件、让步等，从连接词即可判断类型。", "rows": [["目的状语", "so that / in order that", "I'll find a way to improve <b>so that</b> I can make the team next year."], ["原因状语", "because / as / since", "My adviser recommended it <b>because</b> I like English."], ["让步状语", "no matter where / what / how", "<b>No matter where</b> Chinese people live or <b>what</b> dialect they speak, they can communicate in writing."]], "tip": "so that 后接完整句子（目的）；so…that 中间接形容词（结果），别混。"}];
+const SENTENCES = [{"src": "必修一 Unit 1 · The Freshman Challenge", "lv": "动名词作主语＋宾语从句", "en": "Going from junior high school to senior high school is a really big challenge.", "core": "… <b>is a really big challenge</b>.", "layers": [["主语", "Going from junior high school to senior high school（动名词短语作主语，是一个整体）"], ["谓语/表语", "is a really big challenge（系表结构）"]], "cn": "从初中升入高中是一个很大的挑战。", "point": "动词短语作主语要用动名词（-ing），谓语用单数 is。这是教材注释明确讲到的语法点。"}, {"src": "必修一 Unit 1 · The Freshman Challenge", "lv": "宾语从句＋原因状语从句＋定语从句", "en": "My adviser recommended that I should sign up for advanced literature because I like English and I'm good at it.", "core": "My adviser <b>recommended</b> …", "layers": [["主句", "My adviser recommended that…（谓语 recommended）"], ["宾语从句", "that I should sign up for advanced literature（recommend 后的宾语从句，用 should＋动词原形）"], ["原因状语", "because I like English and I'm good at it（说明推荐的原因）"]], "cn": "我的导师建议我报名高级文学课，因为我喜欢英语，而且也擅长。", "point": "recommend / suggest / advise 后的宾语从句常用 (should) + 动词原形，是虚拟语气，高考语法填空高频考点。"}, {"src": "必修一 Unit 1 · The Freshman Challenge", "lv": "目的状语从句", "en": "I'll find a way to improve on my own so that I can make the team next year.", "core": "I'll <b>find</b> a way …", "layers": [["主句", "I'll find a way to improve on my own（to improve 是不定式作定语修饰 way）"], ["目的状语", "so that I can make the team next year（so that 引导目的状语从句）"]], "cn": "我会自己想办法提高，以便明年能入选球队。", "point": "so that = in order that，引导目的从句，从句里常有 can / could / will。"}, {"src": "必修一 Unit 1 · The Freshman Challenge", "lv": "whatever 引导的名词性从句", "en": "Studying hard isn't always fun, but I'll be well prepared for university or whatever else comes in the future.", "core": "Studying hard <b>isn't</b> always fun, but I'll <b>be</b> well prepared …", "layers": [["主语", "Studying hard（动名词作主语）"], ["并列连词", "but 连接两个并列分句"], ["宾语", "whatever else comes in the future（whatever 引导从句作介词 for 的宾语）"]], "cn": "努力学习并不总是有趣，但我会为大学或未来任何可能出现的事做好充分准备。", "point": "whatever = anything that，既引导从句又在从句中作主语，是高考常考的连接代词。"}, {"src": "必修一 Unit 3 · Living Legends", "lv": "定语从句＋宾语从句＋条件状语", "en": "She had faced difficulties before, and she knew that her young players could win if they worked together as a team.", "core": "She <b>had faced</b> difficulties …, and she <b>knew</b> …", "layers": [["并列分句1", "She had faced difficulties before（过去完成时）"], ["并列分句2", "she knew that…（主句）"], ["宾语从句", "that her young players could win（作 knew 的宾语）"], ["条件状语", "if they worked together as a team（引导条件从句）"]], "cn": "她以前也遇到过困难，她知道只要队员们团结一致，年轻队员就能赢。", "point": "and 连接两个并列分句，that 从句里又套了一个 if 条件从句——长句就是“并列＋嵌套”搭出来的。"}, {"src": "必修一 Unit 3 · Living Legends", "lv": "定语从句（that）", "en": "Jordan's skills were impressive, but the mental strength that he showed made him unique.", "core": "… the mental strength <b>made</b> him unique.", "layers": [["并列分句1", "Jordan's skills were impressive"], ["主语", "the mental strength that he showed（中心词 strength，后接定语从句）"], ["定语从句", "that he showed（修饰 strength，that 作 showed 的宾语）"], ["谓语＋宾补", "made him unique（make + 宾语 + 形容词作宾补）"]], "cn": "乔丹的技术令人赞叹，但他展现出的精神力量才使他与众不同。", "point": "主干是 the mental strength made him unique，中间的 that he showed 只是修饰 strength，先拿掉主干就清楚了。"}, {"src": "必修一 Unit 4 · The Night the Earth Didn't Sleep", "lv": "as if 引导的表语从句", "en": "It seemed as if the world were coming to an end!", "core": "It <b>seemed</b> …", "layers": [["主句", "It seemed…（it 作形式主语）"], ["表语从句", "as if the world were coming to an end（as if 引导，从句用虚拟语气 were）"]], "cn": "仿佛世界末日就要来临！", "point": "as if / as though 引导的从句若表示不真实情况，用虚拟语气（be 动词常用 were）。"}, {"src": "必修一 Unit 4 · The Night the Earth Didn't Sleep", "lv": "定语从句（who）＋过去分词作定语", "en": "Two thirds of the people who lived there were dead or injured.", "core": "Two thirds of the people <b>were</b> dead or injured.", "layers": [["主语", "Two thirds of the people（分数的表达：two thirds）"], ["定语从句", "who lived there（修饰 the people，who 作主语）"], ["谓语/表语", "were dead or injured"]], "cn": "那里三分之二的人死亡或受伤。", "point": "主语中心是 Two thirds of the people，谓语与 of 后的名词 people 一致，用 were。"}, {"src": "必修一 Unit 4 · The Night the Earth Didn't Sleep", "lv": "定语从句（whose）＋不定式作定语", "en": "Workers built shelters for survivors whose homes had been destroyed.", "core": "Workers <b>built</b> shelters for survivors.", "layers": [["主句", "Workers built shelters for survivors"], ["定语从句", "whose homes had been destroyed（whose 表所属，修饰 survivors；过去完成时被动）"]], "cn": "工人们为房屋被毁的幸存者建造了住所。", "point": "whose + 名词引导定语从句，表“……的”；had been destroyed 是过去完成时的被动语态。"}, {"src": "必修一 Unit 5 · The Chinese Writing System", "lv": "定语从句（which）＋让步状语", "en": "China is widely known for its ancient civilisation which has continued all the way through into modern times, despite the many ups and downs in its history.", "core": "China <b>is</b> widely known for its ancient civilisation.", "layers": [["主句", "China is widely known for its ancient civilisation"], ["定语从句", "which has continued all the way through into modern times（修饰 civilisation）"], ["介词短语", "despite the many ups and downs in its history（作让步状语，despite 后接名词）"]], "cn": "中国因其古老文明而广为人知，这一文明历经沧桑，一直延续到现代。", "point": "despite 是介词，后接名词／名词短语，不接句子；接句子要用 although / though。"}, {"src": "必修一 Unit 5 · The Chinese Writing System", "lv": "介词＋which 定语从句", "en": "Written Chinese has also become an important means by which China's present is connected with its past.", "core": "Written Chinese <b>has become</b> an important means.", "layers": [["主语", "Written Chinese（过去分词 written 作定语）"], ["定语从句", "by which China's present is connected with its past（修饰 means；by 与 means 搭配：by means）"]], "cn": "书面汉语也成为连接中国现在与过去的重要手段。", "point": "介词＋关系代词：介词的选择看从句里的搭配（by…means“通过……方式”），介词后只能用 which / whom。"}, {"src": "必修一 Unit 5 · The Chinese Writing System", "lv": "where 定语从句", "en": "Emperor Qinshihuang united the seven major states into one unified country where the Chinese writing system began to develop in one direction.", "core": "Emperor Qinshihuang <b>united</b> the seven major states into one unified country.", "layers": [["主句", "Emperor Qinshihuang united the seven major states into one unified country"], ["定语从句", "where the Chinese writing system began to develop in one direction（where = in which，修饰 country）"]], "cn": "秦始皇将七个主要诸侯国统一为一个国家，在这个国家里，中国的文字系统开始朝着一个方向发展。", "point": "先行词是表地点的 country，从句结构完整（不缺主宾），所以用关系副词 where。"}, {"src": "必修一 Unit 5 · The Chinese Writing System", "lv": "no matter where/what 让步状语", "en": "Even today, no matter where Chinese people live or what dialect they speak, they can all still communicate in writing.", "core": "… <b>they can</b> all still <b>communicate</b> in writing.", "layers": [["让步状语", "no matter where Chinese people live or what dialect they speak（no matter + 疑问词 = 无论……）"], ["主句", "they can all still communicate in writing"]], "cn": "即使在今天，无论中国人住在哪里、说什么方言，他们都能通过书面语交流。", "point": "no matter where / what / how 引导让步状语从句，等于 wherever / whatever / however，高考常考改写。"}, {"src": "必修一 Unit 5 · The Chinese Writing System", "lv": "非限定性定语从句（which）", "en": "The high regard for the Chinese writing system can be seen in the development of Chinese characters as an art form, known as Chinese calligraphy, which has become an important part of Chinese culture.", "core": "The high regard … <b>can be seen</b> in the development of Chinese characters.", "layers": [["主句", "The high regard for the Chinese writing system can be seen in the development of Chinese characters"], ["过去分词短语", "known as Chinese calligraphy（作插入语，补充说明 an art form）"], ["非限定性定从", "which has become an important part of Chinese culture（which 指代前面整件事，逗号隔开）"]], "cn": "对中国文字系统的高度重视，体现在汉字作为一种艺术形式的发展中，即中国书法，它已成为中国文化的重要组成部分。", "point": "逗号＋which 引导非限定性定语从句，指代前面整个主句内容；that 不能引导非限定性定语从句。"}];
+const DRILLS = [{"type": "语法填空怎么考", "lead": "长句里考语法填空：先拆出从句，再看空格在从句里充当什么成分，才能确定填词性还是填形式。", "items": [{"q": "The old man, ______ son is a famous scientist, lives next door to us.", "a": "whose", "why": "逗号隔开、修饰 the old man，从句缺定语“他的儿子”，填关系代词 whose。"}, {"q": "This is the very book ______ I have been looking for.", "a": "that", "why": "先行词被 the very 修饰，定语从句只能用 that。"}, {"q": "It was the third time that she ______ (finish) the work ahead of schedule.", "a": "had finished", "why": "It was the + 序数词 + time that 从句用过去完成时。"}]}, {"type": "阅读理解怎么考", "lead": "阅读里的长句往往就是题目对应句。找到主干，就找到了答案所在；从句细节才是干扰项来源。", "items": [{"q": "A new study, published in a leading journal, shows that students who sleep well perform better in exams than those who stay up late.", "a": "主干：A new study shows that…（研究显示……）", "why": "published in… 是过去分词作插入语；that 宾从里套两个 who 定从。抓住 shows 就抓住主旨。"}, {"q": "Although the project was praised by many experts, some local residents, who were concerned about the cost, remained doubtful.", "a": "主干：some local residents remained doubtful", "why": "Although 引导让步状语；who 定从是修饰成分，先拿掉，态度词 doubtful 才是答案。"}]}, {"type": "读后续写怎么仿写", "lead": "把拆句法反过来用：先写主干，再加从句和修饰，句子立刻有层次。", "items": [{"q": "基础句：I was nervous. 升级版：Standing on the stage, I was so nervous that my hands were shaking.", "a": "加分词状语＋so…that 结果从句", "why": "非谓语开头＋so…that，是读后续写最常见的升级手法。"}, {"q": "基础句：I saw my father. 升级版：It was then that I saw my father, who was standing in the crowd, smiling.", "a": "强调句＋非限定性定从＋伴随状语", "why": "It was…that 强调时间，who 定从补充人物状态，smiling 作伴随。"}]}];
+const MISTAKES = ["找错谓语：把非谓语（to do / doing / done）当成谓语，导致切错分句——先分清限定动词和非限定动词。", "that 一概当定语从句：that 也可引导名词性从句（不作成分、无词义），看它前面有没有被修饰的名词。", "介词后用了 that：介词后只能用 which / whom，不能用 that（in the way <b>that</b> 等特殊结构除外）。", "宾语从句用疑问语序：应为 I know that he <b>is</b> right，不是 that is he right。", "主谓不一致：主语中心词被长修饰语隔开时看错谓语单复数（Two thirds of the people <b>were</b>…）。", "so that 与 so…that 混：目的状语用 so that（从句常有 can/could），结果状语用 so + adj. + that。", "despite 后接句子：despite 是介词，后接名词；接句子要用 although / though。", "硬译到底：不先剥主干就从头翻译，越译越乱。记住：先主干、后枝叶，分块译、再合拢。"];
+const QUIZ = [{"id": 1, "mod": "句子成分", "type": "choice", "q": "“She gave me a book.” 中 me 是什么成分？", "opts": ["主语", "间接宾语", "表语", "定语"], "ans": "间接宾语"}, {"id": 2, "mod": "句子成分", "type": "choice", "q": "“The food tastes good.” 中 good 是？", "opts": ["宾语", "定语", "表语", "状语"], "ans": "表语"}, {"id": 3, "mod": "句子成分", "type": "fill", "q": "五种基本句型中，“主＋系＋表”的英文缩写是？（只填字母）", "ans": "SVP", "accept": ["SVP", "svp"]}, {"id": 4, "mod": "句子成分", "type": "judge", "q": "“I made him happy.” 中 happy 是宾语补足语。", "ans": "对", "opts": ["对", "错"]}, {"id": 5, "mod": "五步拆句法", "type": "choice", "q": "拆长句的第一步应该是？", "opts": ["逐字翻译", "找谓语动词，定主干", "数单词个数", "查生词"], "ans": "找谓语动词，定主干"}, {"id": 6, "mod": "五步拆句法", "type": "choice", "q": "抓连接词、切分句，是为了？", "opts": ["把长句切成若干短分句", "背单词", "判断文章题材", "数段落"], "ans": "把长句切成若干短分句"}, {"id": 7, "mod": "五步拆句法", "type": "judge", "q": "剥修饰成分时，应先把定语、状语、插入语暂时拿掉看主干。", "ans": "对", "opts": ["对", "错"]}, {"id": 8, "mod": "五步拆句法", "type": "fill", "q": "五步拆句法最后一步是：逐块翻译，再______。（只填两字）", "ans": "合拢", "accept": ["合拢"]}, {"id": 9, "mod": "从句识别", "type": "choice", "q": "“The book that I bought is interesting.” 中 that 引导的是？", "opts": ["宾语从句", "定语从句", "状语从句", "主语从句"], "ans": "定语从句"}, {"id": 10, "mod": "从句识别", "type": "choice", "q": "“I know that he is right.” 中 that 从句作什么成分？", "opts": ["主语", "宾语", "定语", "状语"], "ans": "宾语"}, {"id": 11, "mod": "从句识别", "type": "judge", "q": "介词后面可以用 that 引导定语从句。", "ans": "错", "opts": ["对", "错"]}, {"id": 12, "mod": "从句识别", "type": "fill", "q": "表示“……的”，引导定语从句的关系代词是？（只填一个单词）", "ans": "whose", "accept": ["whose"]}, {"id": 13, "mod": "从句识别", "type": "choice", "q": "“so that I can make the team” 中 so that 引导？", "opts": ["目的状语从句", "定语从句", "宾语从句", "结果状语（so…that）"], "ans": "目的状语从句"}, {"id": 14, "mod": "从句识别", "type": "choice", "q": "“no matter where he goes” 表示？", "opts": ["无论他去哪里", "他去过哪里", "他要去的地方", "因为他去了"], "ans": "无论他去哪里"}, {"id": 15, "mod": "教材原句", "type": "choice", "q": "“Going from junior high school to senior high school is a really big challenge.” 的主语是？", "opts": ["junior high school", "Going from…to… 整个动名词短语", "a big challenge", "senior high school"], "ans": "Going from…to… 整个动名词短语"}, {"id": 16, "mod": "教材原句", "type": "choice", "q": "“My adviser recommended that I should sign up…” 中宾语从句的谓语形式是？", "opts": ["sign up", "signs up", "signed up", "should sign up"], "ans": "should sign up"}, {"id": 17, "mod": "教材原句", "type": "judge", "q": "“by which China's present is connected with its past” 中 by 是和 means 搭配的介词。", "ans": "对", "opts": ["对", "错"]}, {"id": 18, "mod": "教材原句", "type": "fill", "q": "“It seemed as if the world were coming to an end!” 中 as if 从句用了什么语气？（填两字）", "ans": "虚拟", "accept": ["虚拟"]}, {"id": 19, "mod": "教材原句", "type": "choice", "q": "“Two thirds of the people who lived there were dead or injured.” 的谓语是？", "opts": ["lived", "was", "were", "had"], "ans": "were"}, {"id": 20, "mod": "教材原句", "type": "choice", "q": "“…known as Chinese calligraphy, which has become…” 中 which 指代？", "opts": ["Chinese culture", "前面整个主句内容", "an art form", "calligraphy only"], "ans": "前面整个主句内容"}, {"id": 21, "mod": "高考演练", "type": "fill", "q": "“The old man, ______ son is a famous scientist, lives next door.” 应填？（只填一个单词）", "ans": "whose", "accept": ["whose"]}, {"id": 22, "mod": "高考演练", "type": "choice", "q": "“This is the very book that I have been looking for.” 为什么只能用 that？", "opts": ["先行词被 the very 修饰", "book 是物", "有逗号", "从句缺主语"], "ans": "先行词被 the very 修饰"}, {"id": 23, "mod": "高考演练", "type": "judge", "q": "阅读理解里遇到长句，应先抓主干找主旨，从句细节常是干扰项。", "ans": "对", "opts": ["对", "错"]}, {"id": 24, "mod": "高考演练", "type": "fill", "q": "读后续写中“Standing on the stage, I was so nervous…” 开头用的是？（填两字）", "ans": "分词", "accept": ["分词", "非谓语"]}, {"id": 25, "mod": "高考演练", "type": "choice", "q": "“It was then that I saw my father.” 是什么句型？", "opts": ["定语从句", "强调句", "宾语从句", "倒装句"], "ans": "强调句"}, {"id": 26, "mod": "易错辨析", "type": "judge", "q": "despite 是介词，后面不能直接接句子。", "ans": "对", "opts": ["对", "错"]}, {"id": 27, "mod": "易错辨析", "type": "choice", "q": "“I know that he is right.” 正确语序是？", "opts": ["that he is right", "that is he right", "that right is he", "that is right he"], "ans": "that he is right"}, {"id": 28, "mod": "易错辨析", "type": "judge", "q": "that 可以引导非限定性定语从句。", "ans": "错", "opts": ["对", "错"]}, {"id": 29, "mod": "易错辨析", "type": "choice", "q": "“so…that” 结构中，so 后面通常接？", "opts": ["形容词或副词", "名词", "动词原形", "句子"], "ans": "形容词或副词"}, {"id": 30, "mod": "易错辨析", "type": "fill", "q": "分数“三分之二”的英文是 two ______。（只填一个单词）", "ans": "thirds", "accept": ["thirds"]}];
+const OVERVIEW_LEAD = "长难句是新高考英语的“拦路虎”：阅读理解的长句读不懂、语法填空不知道填什么词、读后续写写不出高级句——背后都是同一个能力：拆句子。本教程从句子成分讲起，教你一套“五步拆句法”，再用必修一课文里的真实长句和高考仿真句反复练。";
+const QUOTE = "The secret of getting ahead is getting started.";
+const QUOTE_BY = "Mark Twain";
+const QUOTE_CN = "取得进展的秘诀，就是开始行动。——马克·吐温";
+/* ==================== STATE ==================== */
+const KEY="gk1_longsentence_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"考情速览"},{id:"basics",name:"句子成分"},{id:"steps",name:"五步拆句"},
+  {id:"clauses",name:"从句识别"},{id:"sentences",name:"教材原句"},{id:"drills",name:"高考演练"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,SENTENCES.length)*0.3)/(total*0.7+SENTENCES.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>为什么要学长难句</h2>
+    <p class="lead">${OVERVIEW_LEAD}</p>
+    <div class="quote">“${QUOTE}” — ${QUOTE_BY}<br>${QUOTE_CN}</div>
+    <h3>学完本教程，你能做到</h3>
+    <div class="grid2">${GOALS.map((g,i)=>`<div class="goal"><div class="n">GOAL 0${i+1}</div><p>${g}</p></div>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>长难句在新高考一卷里的位置</h2>
+    <table><thead><tr><th style="width:22%">题型</th><th>长难句的作用</th></tr></thead><tbody>
+      <tr><td><b>阅读理解</b></td><td class="muted">题目对应句常是长句，读不懂主干就找不到答案，从句细节还常是干扰项。</td></tr>
+      <tr><td><b>七选五</b></td><td class="muted">选项中逻辑关系（转折、指代、递进）藏在长句的连接词里。</td></tr>
+      <tr><td><b>语法填空</b></td><td class="muted">给出长句挖空，考冠词、介词、关系词、动词形式——必须先拆清句子结构。</td></tr>
+      <tr><td><b>读后续写 / 应用文</b></td><td class="muted">会拆才会写：先搭主干，再加从句和修饰，句子立刻升级。</td></tr>
+    </tbody></table>
+    <div class="tipbar">一句话：长难句是“输入”（读懂）和“输出”（写高级句）的共同基本功。</div>
+  </div>`;
+}
+const GOALS=["认清句子成分（主谓宾表定状补）和五种基本句型","掌握“五步拆句法”，任何长句都能一步步剥离","快速识别三大从句和插入语、非谓语结构","会用长难句分析法攻克阅读理解与语法填空","能在读后续写、应用文里仿写高级句式"];
+function renderBasics(){
+  document.getElementById("s-basics").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>七种句子成分</h2>
+    <p class="lead">长难句再长，也是由这些成分搭起来的。先认清成分，才谈得上拆解。</p>
+    <table><thead><tr><th style="width:14%">成分</th><th style="width:42%">作用</th><th>例子</th></tr></thead><tbody>
+      ${BASICS.map(b=>`<tr><td><b>${b[0]}</b></td><td class="muted">${b[1]}</td><td class="en">${b[2]}</td></tr>`).join("")}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>五种基本句型（Welcome Unit 语法）</h2>
+    <p class="lead">所有英语句子都是这五种句型的扩展。主干认不出来，往往是基本句型没记牢。</p>
+    <table><thead><tr><th style="width:24%">句型</th><th style="width:28%">名称</th><th>例句</th></tr></thead><tbody>
+      ${PATTERNS5.map(p=>`<tr><td class="en"><b>${p[0]}</b></td><td>${p[1]}</td><td class="en">${p[2]}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar">记忆口诀：主谓、主谓宾、主系表、主谓双宾、主谓宾宾补。</div>
+  </div>`;
+}
+function renderSteps(){
+  document.getElementById("s-steps").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>五步拆句法</h2>
+    <p class="lead">按顺序点开每一步，看方法、例句和提示。记住流程：找谓语 → 抓连词 → 定从句 → 剥修饰 → 合拢翻译。</p>
+    ${STEPS.map((s,i)=>`<div class="gram" style="margin-bottom:12px">
+      <div class="t" style="cursor:pointer" onclick="toggleStep(${i})">第 ${s.n} 步 · ${s.t} <span class="muted" style="font-weight:400;font-size:13px">（点击展开）</span></div>
+      <div class="d" id="st${i}" style="display:${i===0?'block':'none'}">
+        <p>${s.d}</p>
+        <div class="pattern"><div class="sen en">${s.ex}</div></div>
+        <div class="tipbar">${s.tip}</div>
+      </div></div>`).join("")}
+  </div>`;
+}
+function toggleStep(i){const el=document.getElementById("st"+i);el.style.display=el.style.display==="none"?"block":"none";}
+function renderClauses(){
+  document.getElementById("s-clauses").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>三大从句识别</h2>
+    <p class="lead">长句的“枝叶”大多是三类从句。点开每一类看识别方法和教材例句。</p>
+    ${CLAUSES.map((c,i)=>`<div class="gram" style="margin-bottom:14px">
+      <div class="t" style="cursor:pointer" onclick="toggleCl(${i})">${c.name} <span class="muted" style="font-weight:400;font-size:13px">（点击展开／收起）</span></div>
+      <div class="d" id="cl${i}" style="display:${i===0?'block':'none'}">
+        <p>${c.lead}</p>
+        <table><thead><tr><th style="width:20%">类型</th><th style="width:34%">识别要点</th><th>例句</th></tr></thead><tbody>
+          ${c.rows.map(r=>`<tr><td>${r[0]}</td><td class="muted">${r[1]}</td><td class="en">${r[2]}</td></tr>`).join("")}
+        </tbody></table>
+        <div class="tipbar">${c.tip}</div>
+      </div></div>`).join("")}
+  </div>`;
+}
+function toggleCl(i){const el=document.getElementById("cl"+i);el.style.display=el.style.display==="none"?"block":"none";}
+function renderSentences(){
+  document.getElementById("s-sentences").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>必修一课文长句精析（${SENTENCES.length} 句）</h2>
+    <p class="lead">全部取自人教版《英语》必修一课文原文。点“看拆解”逐层剥离：主干 → 各层成分 → 译文 → 考点。</p>
+    ${SENTENCES.map((s,i)=>`<div class="gram" style="margin-bottom:14px">
+      <div class="t" style="cursor:pointer" onclick="toggleSent(${i})">${i+1}. ${s.src} <span class="chip o">${s.lv}</span></div>
+      <div class="d" id="se${i}" style="display:none">
+        <div class="para"><div class="en">${s.en}</div></div>
+        <div class="pattern" style="margin:8px 0"><div class="sen en">主干：${s.core}</div></div>
+        ${s.layers.map(l=>`<div style="font-size:14px;padding:4px 0"><span class="chip">${l[0]}</span><span class="en">${l[1]}</span></div>`).join("")}
+        <div class="para" style="margin-top:8px"><div class="cn">译文：${s.cn}</div></div>
+        <div class="tipbar"><b>考点：</b>${s.point}</div>
+      </div></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>考前必看 · 易错点清单</h2>
+    ${MISTAKES.map((m,i)=>`<div style="font-size:14px;padding:5px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleSent(i){const el=document.getElementById("se"+i);el.style.display=el.style.display==="none"?"block":"none";}
+function renderDrills(){
+  document.getElementById("s-drills").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>高考题型演练（仿真句，非真题原文）</h2>
+    <p class="lead">把拆句法用到新高考的真实考法上。点开每类看例句和拆解思路。</p>
+    ${DRILLS.map((d,i)=>`<div class="gram" style="margin-bottom:14px">
+      <div class="t" style="cursor:pointer" onclick="toggleDr(${i})">${d.type} <span class="muted" style="font-weight:400;font-size:13px">（点击展开）</span></div>
+      <div class="d" id="dr${i}" style="display:${i===0?'block':'none'}">
+        <p>${d.lead}</p>
+        ${d.items.map((it,j)=>`<div class="para" style="margin-bottom:10px">
+          <div class="en"><span class="idx">${j+1}</span>${it.q}</div>
+          <div class="cn"><b>答案：</b>${it.a}</div>
+          <div class="tipbar" style="margin-top:4px">${it.why}</div>
+        </div>`).join("")}
+      </div></div>`).join("")}
+  </div>`;
+}
+function toggleDr(i){const el=document.getElementById("dr"+i);el.style.display=el.style.display==="none"?"block":"none";}
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderBasics();renderSteps();renderClauses();renderSentences();renderDrills();renderQuiz();
+refreshBadge();refreshRing();
+
+</script>
+</body>
+</html>
